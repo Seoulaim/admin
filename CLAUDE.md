@@ -40,6 +40,10 @@
 11. **통계**: 배너 노출·클릭(CTR) 대시보드 — 아직 안 만듦
 12. **약관·정책 문서**: 버전·시행일 관리 (나중)
 13. **플랜 만족도 조사**: TRAVEL 팝업 질문 편집(4개 언어), 결과·응답 보기 (대시보드 카드, 회원 상세에도 표시)
+14. **장소 제보**: 회원이 앱에서 보낸 장소 제보 목록(최신순, 상태 필터 전체/접수/확인/채택/반려, 페이지), 행을 누르면 상세 모달(장소 이름, 멤버, 사연, 위치, 작성자, 언어, 접수일)에서 상태 변경과 운영 메모(2000자, 회원에게 안 보임) 저장. 위치가 http(s):// 로 시작하면 새 탭 링크, 아니면 일반 텍스트. 상태를 바꿔도 회원에게 알림·메일 없음
+    - 화면 `src/pages/placeSuggestions/`, 메뉴 "고객 > 장소 제보"(`/place-suggestions`)
+    - `api/placeSuggestions.js`: `getPlaceSuggestions({ status, page, size })` → `GET /api/v1/admin/place-suggestions?status&page&size` (`{ items, page, size, totalElements }`), `updatePlaceSuggestion(id, { status?, memo? })` → `PATCH /api/v1/admin/place-suggestions/{id}` (보낸 값만 변경, memo 빈 문자열이면 삭제, 갱신된 1건). 단건 조회 API 없음
+    - status 는 소문자 `received`(접수) · `reviewed`(확인) · `accepted`(채택) · `rejected`(반려). 형태 변환은 `api/adapters/placeSuggestion.js` (artists → members, adminMemo → memo, author.emailMasked → maskedEmail, 탈퇴 회원 null)
 
 우선순위는 사용자와 정합니다. 사용자 앱 출시에 꼭 필요한 건 **템플릿·스티커·폰트, 장소, 홈 콘텐츠, 문의·환불 처리**입니다.
 
