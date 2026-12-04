@@ -15,6 +15,7 @@ import InquiriesPage from './pages/inquiries/InquiriesPage.jsx'
 import AutoMailsPage from './pages/mail/AutoMailsPage.jsx'
 import ComposePage from './pages/mail/ComposePage.jsx'
 import MailHistoryPage from './pages/mail/HistoryPage.jsx'
+import PlaceSuggestionsPage from './pages/placeSuggestions/PlaceSuggestionsPage.jsx'
 import PaymentsPage from './pages/payments/PaymentsPage.jsx'
 import MemberDetailPage from './pages/members/MemberDetailPage.jsx'
 import MembersPage from './pages/members/MembersPage.jsx'
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       { path: 'diary/fonts', element: <FontsPage /> },
       { path: 'inquiries', element: <InquiriesPage /> },
       { path: 'inquiries/:inquiryId', element: <InquiriesPage /> },
+      { path: 'place-suggestions', element: <PlaceSuggestionsPage /> },
       { path: 'refunds', element: <RefundsPage /> },
       { path: 'refunds/:requestId', element: <RefundsPage /> },
       { path: 'payments', element: <PaymentsPage /> },

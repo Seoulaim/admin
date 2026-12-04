@@ -29,6 +29,7 @@ export const MENU = [
     title: '고객',
     items: [
       { path: '/inquiries', label: '문의 관리' },
+      { path: '/place-suggestions', label: '장소 제보' },
       { path: '/members', label: '회원 관리' },
       { path: '/mail', label: '공지 관리' },
     ],
